@@ -1,5 +1,8 @@
 #Build a data structure to store the board state
 import random
+import time
+import subprocess
+
 
 def dead_state(width, height):
     board = []
@@ -27,9 +30,6 @@ def render(board_state):
         print()
 
 #Given a starting board state, calculate the next one
-#def next_board_state(board_state):
-    
-        
 
 def count_alive_neighbors(state, y, x):
     counter = 0
@@ -49,21 +49,29 @@ def count_alive_neighbors(state, y, x):
                 counter += 1      
     return counter    
 
-state = [
-    [0, 1, 0],
-    [1, 0, 1],
-    [0, 1, 0]
-]
 
-print(count_alive_neighbors(state, 1, 1))
-print(count_alive_neighbors(state, 0, 0))
-print(count_alive_neighbors(state, 0, 1))
+def next_board_state(state):
+    height = len(state)
+    width = len(state[0])
+    new_state = dead_state(width, height)
+    for y in range(height):
+        for x in range(width):
+            current_cell = state[y][x]
+            alive_neighbors = count_alive_neighbors(state, y, x)
+            if current_cell == 1 and 2 <= alive_neighbors <= 3:
+                new_state[y][x] = 1
+            elif current_cell == 0 and alive_neighbors == 3:
+                new_state[y][x] = 1
+    return new_state
 
 
+state = random_state(40, 20)
 
-
-
-
+while True:
+    subprocess.run("cls", shell=True)
+    render(state)
+    state = next_board_state(state)
+    time.sleep(0.5)
 
 #Run the game forever
 
