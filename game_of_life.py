@@ -26,20 +26,44 @@ def render(board_state):
             print(cell, end="")
         print()
 
-a_random_state = random_state(20, 30)
-render(a_random_state)
-
-
-
-
-
-
-
-
-
-
-
 #Given a starting board state, calculate the next one
+#def next_board_state(board_state):
+    
+        
+
+def count_alive_neighbors(state, y, x):
+    counter = 0
+    height = len(state)
+    width = len(state[0])
+    for dy in range(-1, 2):
+        for dx in range(-1, 2):
+            if dy == 0 and dx == 0:
+                continue
+            neighbor_y = y + dy
+            neighbor_x = x + dx
+            if neighbor_x < 0 or neighbor_y < 0:
+                continue
+            if neighbor_x >= width or neighbor_y >= height:
+                continue
+            if state[neighbor_y][neighbor_x] == 1:
+                counter += 1      
+    return counter    
+
+state = [
+    [0, 1, 0],
+    [1, 0, 1],
+    [0, 1, 0]
+]
+
+print(count_alive_neighbors(state, 1, 1))
+print(count_alive_neighbors(state, 0, 0))
+print(count_alive_neighbors(state, 0, 1))
+
+
+
+
+
+
 
 #Run the game forever
 
