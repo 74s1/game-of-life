@@ -1,9 +1,8 @@
-#Build a data structure to store the board state
 import random
 import time
 import subprocess
 
-
+#Build a data structure to store the board state
 def dead_state(width, height):
     board = []
     for _ in range(height):
@@ -30,7 +29,6 @@ def render(board_state):
         print()
 
 #Given a starting board state, calculate the next one
-
 def count_alive_neighbors(state, y, x):
     counter = 0
     height = len(state)
@@ -49,7 +47,6 @@ def count_alive_neighbors(state, y, x):
                 counter += 1      
     return counter    
 
-
 def next_board_state(state):
     height = len(state)
     width = len(state[0])
@@ -64,6 +61,8 @@ def next_board_state(state):
                 new_state[y][x] = 1
     return new_state
 
+
+#Improve the User Interface
 def get_dimensions():
     while True:
         try:
@@ -79,12 +78,9 @@ def get_dimensions():
         except ValueError:
             print("Please enter a whole number.")
     
-    # Return both values
-
+#Run the game forever
 width, height = get_dimensions()
 state = random_state(width, height)
-
-#Run the game forever
 
 while True:
     subprocess.run("cls", shell=True)
@@ -93,8 +89,5 @@ while True:
     time.sleep(0.5)
 
 
-
-
 #Save interesting starting positions to files and add the ability to reload them into your Life
-#Improve the User Interface
 #Change the rules of Life
