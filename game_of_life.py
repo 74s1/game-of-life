@@ -64,17 +64,33 @@ def next_board_state(state):
                 new_state[y][x] = 1
     return new_state
 
+def get_dimensions():
+    while True:
+        try:
+            width = int(input("Enter width: "))
+            if not 0 < width <= 100:
+                print("Error")
+                continue
+            height = int(input("Enter height: "))
+            if not 0 < height <= 100:
+                print("Error")
+                continue
+            return width, height
+        except ValueError:
+            print("Please enter a whole number.")
+    
+    # Return both values
 
-state = random_state(40, 20)
+width, height = get_dimensions()
+state = random_state(width, height)
+
+#Run the game forever
 
 while True:
     subprocess.run("cls", shell=True)
     render(state)
     state = next_board_state(state)
     time.sleep(0.5)
-
-#Run the game forever
-
 
 
 
